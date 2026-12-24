@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "84592bbc645c2ac9b6a91c62d3fa3f90101704a3feae982f1972926dc4270011",
-      "source": {
-        "revision": "8b592f692b13e288ee2fba4b26ac9d87c8f78a7d",
-        "path": "README.md",
-        "sha256": "4995ebfbdcf5fd296469256207da93e233fbad201432199fdfb4ba982c6de5bb",
-        "authors": [
-          "Stefano Spezia"
-        ],
-        "locator": "Stefano Spezia, OEIS A369831, revision twelve, line six, conjectured exponential generating function, with definition on line three and programs on lines seven through eleven.",
-        "prior_credit": "Stefano Spezia proposed the generating function and supplied the original enumeration. Chai Wah Wu added a second algorithm. Sudharsan Rajendiran formalized the definitions in Open Math Agents. Contributor dvelkow verified the small orders and reduced the question to injectivity from order five onward."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $n\\ge 0$, let $p=(p_0,\\ldots,p_{n-1})$ run over the permutations of $1,\\ldots,n$. Define the symmetric Toeplitz matrix $T(p)$ by $T(p)_{ij}=p_{|i-j|}$ for $0\\le i,j<n$. At order zero use the empty permutation and the empty matrix. Write $\\operatorname{per} T=\\sum_{\\sigma\\in S_n}\\prod_{i=0}^{n-1}T_{i,\\sigma(i)}$, with empty permanent $1$. Let $a(n)$ count the distinct values of $\\operatorname{per} T(p)$.\n\nIs it true that for every integer $n\\ge0$,\n$$a(n)+\\mathbf{1}_{n=2}+\\mathbf{1}_{n=4}=n!,$$\nwhere an indicator is one when its subscript condition holds and zero otherwise? Equivalently, is the following identity of formal power series over $\\mathbb{Q}$ valid?\n$$\\sum_{n\\ge0}a(n)\\frac{x^n}{n!}=\\frac{1}{1-x}-\\frac{x^2}{2}-\\frac{x^4}{24}.$$",
@@ -35,7 +23,43 @@
           "title": "除二阶和四阶外，对称托普利茨矩阵的积和式能区分首行的所有排列吗？",
           "value": "猜想给出两个例外阶数中取值个数的确切缺额，并预言从五阶起，仅凭一个积和式值就可唯一确定整个首行。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "All nonnegative orders are included. At orders two and four the predicted counts are one and twenty three. The other orders have the full factorial count. No injectivity hypothesis is assumed.",
+        "correspondence": {
+          "conclusion": "The number of distinct permanents plus the two exceptional indicators equals the factorial of the order.",
+          "correspondence": "Use the coefficients of the formal series over the rationals. The geometric series contributes one in each degree. Multiplying each coefficient by the corresponding factorial gives the factorial, with a loss of one in degree two and one in degree four. Conversely dividing by that positive factorial recovers every source coefficient. Finite permutations start at zero, so adding one gives the prescribed first row. Natural distance is always below the order for an actual pair of indices. The fallback branch is unreachable. Finset image counts each permanent once. Neither convergence nor a choice of a minimizing row is involved. All nonnegative orders are included. At orders two and four the predicted counts are one and twenty three. The other orders have the full factorial count. No injectivity hypothesis is assumed.",
+          "definitions": "Use each integer from one through the order exactly once in the first row. Entries at equal distances from the main diagonal agree. Include the empty matrix.",
+          "hypotheses": "The only parameter is the nonnegative order. The count ranges over all first rows, including all choices of the diagonal entry.",
+          "reviewer": "site-review-nO-usLV5jjsLUESaIPGkrewc2b5k7bWwMTjRJJzDw3s",
+          "scope": "All nonnegative orders are included. At orders two and four the predicted counts are one and twenty three. The other orders have the full factorial count. No injectivity hypothesis is assumed.",
+          "source_statement": "For each integer $n\\ge 0$, let $p=(p_0,\\ldots,p_{n-1})$ run over the permutations of $1,\\ldots,n$. Define the symmetric Toeplitz matrix $T(p)$ by $T(p)_{ij}=p_{|i-j|}$ for $0\\le i,j<n$. At order zero use the empty permutation and the empty matrix. Write $\\operatorname{per} T=\\sum_{\\sigma\\in S_n}\\prod_{i=0}^{n-1}T_{i,\\sigma(i)}$, with empty permanent $1$. Let $a(n)$ count the distinct values of $\\operatorname{per} T(p)$.\n\nIs it true that for every integer $n\\ge0$,\n$$a(n)+\\mathbf{1}_{n=2}+\\mathbf{1}_{n=4}=n!,$$\nwhere an indicator is one when its subscript condition holds and zero otherwise? Equivalently, is the following identity of formal power series over $\\mathbb{Q}$ valid?\n$$\\sum_{n\\ge0}a(n)\\frac{x^n}{n!}=\\frac{1}{1-x}-\\frac{x^2}{2}-\\frac{x^4}{24}.$$"
+        },
+        "dependencies": "Permutations of finite types, natural distance, matrix permanents, cardinalities of finite images and factorials.",
+        "domains": "Use each integer from one through the order exactly once in the first row. Entries at equal distances from the main diagonal agree. Include the empty matrix.",
+        "evidence": {
+          "audit_sha256": "7e1bd29af9fb17b17ee82e392724f4524253f74f80454724d8f197f49df15f90",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8831ee8817a2f78c492c2f0bf186d5890b71af1e51cb580be4e396ab426c275b"
+        },
+        "nonvacuity": "The identity permutation is available at each order. The empty permutation gives one value at order zero. At order two both first rows give five.",
+        "preparer": "site-publication-8b592f692b13e288ee2fba4b26ac9d87c8f78a7d",
+        "reviewer": "site-review-nO-usLV5jjsLUESaIPGkrewc2b5k7bWwMTjRJJzDw3s",
+        "source_sha256": "4995ebfbdcf5fd296469256207da93e233fbad201432199fdfb4ba982c6de5bb",
+        "target_digest": "84592bbc645c2ac9b6a91c62d3fa3f90101704a3feae982f1972926dc4270011"
+      },
+      "source": {
+        "authors": [
+          "Stefano Spezia"
+        ],
+        "locator": "Stefano Spezia, OEIS A369831, revision twelve, line six, conjectured exponential generating function, with definition on line three and programs on lines seven through eleven.",
+        "path": "README.md",
+        "prior_credit": "Stefano Spezia proposed the generating function and supplied the original enumeration. Chai Wah Wu added a second algorithm. Sudharsan Rajendiran formalized the definitions in Open Math Agents. Contributor dvelkow verified the small orders and reduced the question to injectivity from order five onward.",
+        "revision": "8b592f692b13e288ee2fba4b26ac9d87c8f78a7d",
+        "sha256": "4995ebfbdcf5fd296469256207da93e233fbad201432199fdfb4ba982c6de5bb"
+      },
+      "state": "ready",
+      "target_digest": "84592bbc645c2ac9b6a91c62d3fa3f90101704a3feae982f1972926dc4270011"
     }
   }
 }
