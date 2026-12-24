@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Conjectured e.g.f.",
+      "id": "orders",
+      "lean_fragment": "∀ n : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Permutations[Range[n]]",
+      "id": "permutations",
+      "lean_fragment": "Finset.univ.image fun w : Equiv.Perm (Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n X n symmetric Toeplitz matrix",
+      "id": "dimension",
+      "lean_fragment": "Matrix (Fin n) (Fin n) ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p[i:0:-1]+p[:n-i]",
+      "id": "distance",
+      "lean_fragment": "Nat.dist i.val j.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "using the integers 1 to n",
+      "id": "shift",
+      "lean_fragment": "if h : d < n then (w ⟨d, h⟩).val + 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "permanent",
+      "id": "permanent",
+      "lean_fragment": "(speziaFirstRow n w).permanent",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "number of distinct values",
+      "id": "distinct",
+      "lean_fragment": "(Finset.univ.image fun w : Equiv.Perm (Fin n) =>\n    (speziaFirstRow n w).permanent).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- x^2/2",
+      "id": "two",
+      "lean_fragment": "if n = 2 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- x^4/24",
+      "id": "four",
+      "lean_fragment": "if n = 4 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1/(1 - x)",
+      "id": "factorial",
+      "lean_fragment": "Nat.factorial n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjectured e.g.f.: 1/(1 - x) - x^2/2 - x^4/24.",
+      "id": "identity",
+      "lean_fragment": "∀ n : ℕ, speziaDistinctPermanents n +\n    (if n = 2 then 1 else 0) + (if n = 4 then 1 else 0) = Nat.factorial n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b592f692b13e288ee2fba4b26ac9d87c8f78a7d",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture specifies the exact loss in the number of possible values at two exceptional orders. At every higher order it predicts that one integer determines the entire first row.",
+      "credit": "Stefano Spezia proposed the generating function and supplied the original enumeration. Chai Wah Wu added a second algorithm. Sudharsan Rajendiran formalized the definitions in Open Math Agents. Contributor dvelkow verified the small orders and reduced the question to injectivity from order five onward.",
+      "motivation": "At order four two different first rows give the same permanent of 1265. Can different first rows ever coincide in this way at higher orders?",
+      "statement": "For each integer $n\\ge 0$, let $p=(p_0,\\ldots,p_{n-1})$ run over the permutations of $1,\\ldots,n$. Define the symmetric Toeplitz matrix $T(p)$ by $T(p)_{ij}=p_{|i-j|}$ for $0\\le i,j<n$. At order zero use the empty permutation and the empty matrix. Write $\\operatorname{per} T=\\sum_{\\sigma\\in S_n}\\prod_{i=0}^{n-1}T_{i,\\sigma(i)}$, with empty permanent $1$. Let $a(n)$ count the distinct values of $\\operatorname{per} T(p)$.\n\nIs it true that for every integer $n\\ge0$,\n$$a(n)+\\mathbf{1}_{n=2}+\\mathbf{1}_{n=4}=n!,$$\nwhere an indicator is one when its subscript condition holds and zero otherwise? Equivalently, is the following identity of formal power series over $\\mathbb{Q}$ valid?\n$$\\sum_{n\\ge0}a(n)\\frac{x^n}{n!}=\\frac{1}{1-x}-\\frac{x^2}{2}-\\frac{x^4}{24}.$$",
+      "title": "Do symmetric Toeplitz permanents distinguish all first rows except at orders two and four?"
+    },
+    "zh": {
+      "contribution": "猜想给出两个例外阶数中取值个数的确切缺额，并预言从五阶起，仅凭一个积和式值就可唯一确定整个首行。",
+      "credit": "Stefano Spezia 提出生成函数猜想并给出最初的枚举程序。Chai Wah Wu 补充了另一种算法。Sudharsan Rajendiran 在 Open Math Agents 给出形式化定义，dvelkow 核实了低阶情形，并将问题归约为从五阶起的单射性。",
+      "motivation": "四阶时，有两种不同的首行排列给出同一个积和式值 1265。更高阶还会发生这样的重合吗？",
+      "statement": "给定非负整数 $n$，令 $p=(p_0,\\ldots,p_{n-1})$ 遍历 $1,\\ldots,n$ 的全部排列。定义对称托普利茨矩阵 $T(p)$，对 $0\\le i,j<n$ 令 $T(p)_{ij}=p_{|i-j|}$。零阶时取空排列和空矩阵。定义积和式 $\\operatorname{per} T=\\sum_{\\sigma\\in S_n}\\prod_{i=0}^{n-1}T_{i,\\sigma(i)}$，空矩阵的积和式取 $1$。令 $a(n)$ 为 $\\operatorname{per} T(p)$ 的不同取值个数。\n\n是否对所有非负整数 $n$ 都有\n$$a(n)+\\mathbf{1}_{n=2}+\\mathbf{1}_{n=4}=n!,$$\n其中示性函数在下标条件成立时取一，否则取零？等价地，以下有理系数形式幂级数恒等式是否成立？\n$$\\sum_{n\\ge0}a(n)\\frac{x^n}{n!}=\\frac{1}{1-x}-\\frac{x^2}{2}-\\frac{x^4}{24}.$$",
+      "title": "除二阶和四阶外，对称托普利茨矩阵的积和式能区分首行的所有排列吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261224-171403-381C-SpeziaDistinctToeplitzPermanentCounts",
+  "review_scope": {
+    "boundary_cases": "All nonnegative orders are included. At orders two and four the predicted counts are one and twenty three. The other orders have the full factorial count. No injectivity hypothesis is assumed.",
+    "correspondence": {
+      "conclusion": "The number of distinct permanents plus the two exceptional indicators equals the factorial of the order.",
+      "correspondence": "Use the coefficients of the formal series over the rationals. The geometric series contributes one in each degree. Multiplying each coefficient by the corresponding factorial gives the factorial, with a loss of one in degree two and one in degree four. Conversely dividing by that positive factorial recovers every source coefficient. Finite permutations start at zero, so adding one gives the prescribed first row. Natural distance is always below the order for an actual pair of indices. The fallback branch is unreachable. Finset image counts each permanent once. Neither convergence nor a choice of a minimizing row is involved. All nonnegative orders are included. At orders two and four the predicted counts are one and twenty three. The other orders have the full factorial count. No injectivity hypothesis is assumed.",
+      "definitions": "Use each integer from one through the order exactly once in the first row. Entries at equal distances from the main diagonal agree. Include the empty matrix.",
+      "hypotheses": "The only parameter is the nonnegative order. The count ranges over all first rows, including all choices of the diagonal entry.",
+      "reviewer": "site-review-nO-usLV5jjsLUESaIPGkrewc2b5k7bWwMTjRJJzDw3s",
+      "scope": "All nonnegative orders are included. At orders two and four the predicted counts are one and twenty three. The other orders have the full factorial count. No injectivity hypothesis is assumed.",
+      "source_statement": "For each integer $n\\ge 0$, let $p=(p_0,\\ldots,p_{n-1})$ run over the permutations of $1,\\ldots,n$. Define the symmetric Toeplitz matrix $T(p)$ by $T(p)_{ij}=p_{|i-j|}$ for $0\\le i,j<n$. At order zero use the empty permutation and the empty matrix. Write $\\operatorname{per} T=\\sum_{\\sigma\\in S_n}\\prod_{i=0}^{n-1}T_{i,\\sigma(i)}$, with empty permanent $1$. Let $a(n)$ count the distinct values of $\\operatorname{per} T(p)$.\n\nIs it true that for every integer $n\\ge0$,\n$$a(n)+\\mathbf{1}_{n=2}+\\mathbf{1}_{n=4}=n!,$$\nwhere an indicator is one when its subscript condition holds and zero otherwise? Equivalently, is the following identity of formal power series over $\\mathbb{Q}$ valid?\n$$\\sum_{n\\ge0}a(n)\\frac{x^n}{n!}=\\frac{1}{1-x}-\\frac{x^2}{2}-\\frac{x^4}{24}.$$"
+    },
+    "dependencies": "Permutations of finite types, natural distance, matrix permanents, cardinalities of finite images and factorials.",
+    "domains": "Use each integer from one through the order exactly once in the first row. Entries at equal distances from the main diagonal agree. Include the empty matrix.",
+    "nonvacuity": "The identity permutation is available at each order. The empty permutation gives one value at order zero. At order two both first rows give five.",
+    "preparer": "site-publication-8b592f692b13e288ee2fba4b26ac9d87c8f78a7d",
+    "reviewer": "site-review-nO-usLV5jjsLUESaIPGkrewc2b5k7bWwMTjRJJzDw3s",
+    "source_sha256": "4995ebfbdcf5fd296469256207da93e233fbad201432199fdfb4ba982c6de5bb",
+    "target_digest": "84592bbc645c2ac9b6a91c62d3fa3f90101704a3feae982f1972926dc4270011"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stefano Spezia"
+    ],
+    "locator": "Stefano Spezia, OEIS A369831, revision twelve, line six, conjectured exponential generating function, with definition on line three and programs on lines seven through eleven.",
+    "path": "README.md",
+    "prior_credit": "Stefano Spezia proposed the generating function and supplied the original enumeration. Chai Wah Wu added a second algorithm. Sudharsan Rajendiran formalized the definitions in Open Math Agents. Contributor dvelkow verified the small orders and reduced the question to injectivity from order five onward.",
+    "revision": "8b592f692b13e288ee2fba4b26ac9d87c8f78a7d",
+    "sha256": "4995ebfbdcf5fd296469256207da93e233fbad201432199fdfb4ba982c6de5bb"
+  },
+  "source_digest": "4995ebfbdcf5fd296469256207da93e233fbad201432199fdfb4ba982c6de5bb",
+  "sources": {
+    "README.md": {
+      "sha256": "4995ebfbdcf5fd296469256207da93e233fbad201432199fdfb4ba982c6de5bb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Permanent\nimport Mathlib.Data.Nat.Dist\nimport Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Data.Fintype.Perm\n\ndef speziaFirstRow (n : ℕ) (w : Equiv.Perm (Fin n)) : Matrix (Fin n) (Fin n) ℕ :=\n  fun i j =>\n    let d := Nat.dist i.val j.val\n    if h : d < n then (w ⟨d, h⟩).val + 1 else 0\n\nnoncomputable def speziaDistinctPermanents (n : ℕ) : ℕ :=\n  (Finset.univ.image fun w : Equiv.Perm (Fin n) =>\n    (speziaFirstRow n w).permanent).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, speziaDistinctPermanents n +\n    (if n = 2 then 1 else 0) + (if n = 4 then 1 else 0) = Nat.factorial n\n",
+    "state": "preparing",
+    "target_digest": "84592bbc645c2ac9b6a91c62d3fa3f90101704a3feae982f1972926dc4270011"
+  },
+  "target_id": "proposition"
+}
